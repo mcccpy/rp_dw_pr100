@@ -33,6 +33,12 @@
 				},
 				{
 					"name": "derivedColumn3"
+				},
+				{
+					"name": "filter1"
+				},
+				{
+					"name": "aggregate1"
 				}
 			],
 			"scriptLines": [
@@ -60,7 +66,7 @@
 				"     validateSchema: false,",
 				"     isolationLevel: 'READ_UNCOMMITTED',",
 				"     format: 'table') ~> source1",
-				"source1 derive(each(match(type == 'string'), $$ = iif(\r",
+				"source1 derive(each(match(type == 'string' ), $$ = iif(\r",
 				"    isNull($$) ||\r",
 				"    trim($$) == '' ||\r",
 				"    trim($$) == '\\\\N' ||\r",
@@ -69,12 +75,26 @@
 				"    toString(null()),\r",
 				"    trim($$)\r",
 				"))) ~> derivedColumn1",
-				"derivedColumn1 derive() ~> derivedColumn2",
+				"derivedColumn1 derive(points = replace(points, '-', '')) ~> derivedColumn2",
 				"derivedColumn2 derive(each(match(name == 'resultId' || name == 'raceId' || name == 'driverId' || name == 'constructorId' || name == 'number' || name == 'grid' || name == 'position' || name == 'positionOrder' || name == 'laps' || name == 'milliseconds' || name == 'fastestLap' || name == 'rank' || name == 'statusId' ), $$ = toInteger($$)),",
 				"          points = toDecimal(points, 6, 2)\r",
 				",",
-				"          fastestLapTime = toTimestamp(fastestLapTime, 'HH:mm:ss.SSS')) ~> derivedColumn3",
-				"derivedColumn3 sink(allowSchemaDrift: true,",
+				"          fastestLapTime = toTimestamp(fastestLapTime, 'HH:mm:ss.SSS'),",
+				"          fastestLapSpeed = toDecimal(points, 10,3),",
+				"          calidad = iif(\r",
+				"    toInteger(raceId) > 1144 ||\r",
+				"    toInteger(driverId) > 865 ||\r",
+				"    toInteger(constructorId) > 215 ||\r",
+				"    toInteger(statusId) > 141,\r",
+				"    0,\r",
+				"    1\r",
+				")\r",
+				"\r",
+				") ~> derivedColumn3",
+				"derivedColumn3 filter(calidad == 1) ~> filter1",
+				"filter1 aggregate(groupBy(resultId),",
+				"     each(match(name != 'resultId'), $$ = first($$))) ~> aggregate1",
+				"aggregate1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     input(",
 				"          resultId as integer,",
