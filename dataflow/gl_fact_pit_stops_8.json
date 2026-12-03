@@ -8,6 +8,10 @@
 		"typeProperties": {
 			"sources": [
 				{
+					"dataset": {
+						"referenceName": "sl_pit_stops_11",
+						"type": "DatasetReference"
+					},
 					"name": "source1"
 				}
 			],
@@ -22,8 +26,20 @@
 			],
 			"transformations": [],
 			"scriptLines": [
-				"source(allowSchemaDrift: true,",
-				"     validateSchema: false) ~> source1",
+				"source(output(",
+				"          raceId as integer,",
+				"          driverId as integer,",
+				"          stop as integer,",
+				"          lap as integer,",
+				"          time as timestamp,",
+				"          duration as string,",
+				"          milliseconds as integer",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     isolationLevel: 'READ_UNCOMMITTED',",
+				"     query: 'SELECT \\r\\n    -- Business Keys para Lookups hacia Gold\\r\\n    ps.raceId                                       AS race_id,\\r\\n    CAST(CONVERT(CHAR(8), r.[date], 112) AS INT)    AS date_sk,\\r\\n    ps.driverId                                     AS driver_id,\\r\\n    res.constructorId                               AS constructor_id,\\r\\n    r.circuitId                                     AS circuit_id,\\r\\n\\r\\n    -- Métricas y grano\\r\\n    CAST(ps.[stop] AS TINYINT)                      AS stop_number,\\r\\n    CAST(ps.lap AS SMALLINT)                        AS lap_number,\\r\\n    ps.milliseconds                                 AS duration_ms,\\r\\n    CAST(ps.milliseconds / 1000.0 AS DECIMAL(8,3))  AS duration_sec\\r\\n\\r\\nFROM silver.pit_stops ps\\r\\nINNER JOIN silver.races r     ON ps.raceId   = r.raceId\\r\\nINNER JOIN silver.results res ON ps.raceId   = res.raceId \\r\\n                             AND ps.driverId = res.driverId\\r\\nWHERE r.[date] IS NOT NULL\\r\\n  AND ps.milliseconds > 0;',",
+				"     format: 'query') ~> source1",
 				"source1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     input(",

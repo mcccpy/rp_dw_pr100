@@ -8,6 +8,10 @@
 		"typeProperties": {
 			"sources": [
 				{
+					"dataset": {
+						"referenceName": "sl_races_6",
+						"type": "DatasetReference"
+					},
 					"name": "source1"
 				}
 			],
@@ -22,8 +26,31 @@
 			],
 			"transformations": [],
 			"scriptLines": [
-				"source(allowSchemaDrift: true,",
-				"     validateSchema: false) ~> source1",
+				"source(output(",
+				"          raceId as integer,",
+				"          year as integer,",
+				"          round as integer,",
+				"          circuitId as integer,",
+				"          name as string,",
+				"          date as date,",
+				"          time as timestamp,",
+				"          url as string,",
+				"          fp1_date as date,",
+				"          fp1_time as timestamp,",
+				"          fp2_date as date,",
+				"          fp2_time as timestamp,",
+				"          fp3_date as date,",
+				"          fp3_time as timestamp,",
+				"          quali_date as date,",
+				"          quali_time as timestamp,",
+				"          sprint_date as date,",
+				"          sprint_time as timestamp",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     isolationLevel: 'READ_UNCOMMITTED',",
+				"     query: 'SELECT DISTINCT\\r\\n    CAST(CONVERT(CHAR(8), [date], 112) AS INT)              AS date_sk,\\r\\n    [date]                                                  AS full_date,\\r\\n    CAST(YEAR([date]) AS SMALLINT)                          AS [year],\\r\\n    CAST((YEAR([date]) / 10) * 10 AS VARCHAR(4)) + \\'s\\'      AS decade,\\r\\n    CAST(DATEPART(QUARTER, [date]) AS TINYINT)              AS [quarter],\\r\\n    CAST(MONTH([date]) AS TINYINT)                          AS [month],\\r\\n    CAST(DATENAME(MONTH, [date]) AS VARCHAR(15))            AS month_name,\\r\\n    CAST(DATENAME(WEEKDAY, [date]) AS VARCHAR(15))          AS day_of_week\\r\\nFROM silver.races\\r\\nWHERE [date] IS NOT NULL;',",
+				"     format: 'query') ~> source1",
 				"source1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     input(",
