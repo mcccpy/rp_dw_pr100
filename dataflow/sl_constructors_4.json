@@ -57,7 +57,7 @@
 				"    trim($$)\r",
 				"))) ~> derivedColumn1",
 				"derivedColumn1 derive() ~> derivedColumn2",
-				"derivedColumn2 derive(constructorId = ERROR_FUNCTION('')) ~> derivedColumn3",
+				"derivedColumn2 derive(constructorId = toInteger(constructorId)) ~> derivedColumn3",
 				"derivedColumn3 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     input(",
