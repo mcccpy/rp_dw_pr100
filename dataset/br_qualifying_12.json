@@ -1,0 +1,56 @@
+{
+	"name": "br_qualifying_12",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AzureSqlDatabase1",
+			"type": "LinkedServiceReference"
+		},
+		"folder": {
+			"name": "br"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "qualifyId",
+				"type": "varchar"
+			},
+			{
+				"name": "raceId",
+				"type": "varchar"
+			},
+			{
+				"name": "driverId",
+				"type": "varchar"
+			},
+			{
+				"name": "constructorId",
+				"type": "varchar"
+			},
+			{
+				"name": "number",
+				"type": "varchar"
+			},
+			{
+				"name": "position",
+				"type": "varchar"
+			},
+			{
+				"name": "q1",
+				"type": "varchar"
+			},
+			{
+				"name": "q2",
+				"type": "varchar"
+			},
+			{
+				"name": "q3",
+				"type": "varchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "bronze",
+			"table": "qualifying"
+		}
+	}
+}
