@@ -56,7 +56,7 @@
 				"    toString(null()),\r",
 				"    trim($$)\r",
 				"))) ~> derivedColumn1",
-				"derivedColumn1 derive() ~> derivedColumn2",
+				"derivedColumn1 derive(nationality = upper(substring(nationality,1,1)) + lower(substring(nationality,2))) ~> derivedColumn2",
 				"derivedColumn2 derive(constructorId = toInteger(constructorId)) ~> derivedColumn3",
 				"derivedColumn3 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
