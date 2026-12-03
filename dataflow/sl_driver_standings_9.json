@@ -29,9 +29,6 @@
 					"name": "derivedColumn1"
 				},
 				{
-					"name": "derivedColumn2"
-				},
-				{
 					"name": "derivedColumn3"
 				}
 			],
@@ -58,8 +55,7 @@
 				"    toString(null()),\r",
 				"    trim($$)\r",
 				"))) ~> derivedColumn1",
-				"derivedColumn1 derive() ~> derivedColumn2",
-				"derivedColumn2 derive(points = toDecimal(points, 6, 2)\r",
+				"derivedColumn1 derive(points = toDecimal(points, 6, 2)\r",
 				",",
 				"          each(match(name == 'driverStandingsId' || name == 'raceId' || name == 'driverId' || name == 'position' || name == 'wins'), $$ = toInteger($$))) ~> derivedColumn3",
 				"derivedColumn3 sink(allowSchemaDrift: true,",

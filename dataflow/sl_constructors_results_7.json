@@ -29,9 +29,6 @@
 					"name": "derivedColumn1"
 				},
 				{
-					"name": "derivedColumn2"
-				},
-				{
 					"name": "derivedColumn3"
 				}
 			],
@@ -47,7 +44,7 @@
 				"     validateSchema: false,",
 				"     isolationLevel: 'READ_UNCOMMITTED',",
 				"     format: 'table') ~> source1",
-				"source1 derive(each(match(type == 'string'), $$ = iif(\r",
+				"source1 derive(each(match(type=='string'), $$ = iif(\r",
 				"    isNull($$) ||\r",
 				"    trim($$) == '' ||\r",
 				"    trim($$) == '\\\\N' ||\r",
@@ -56,10 +53,8 @@
 				"    toString(null()),\r",
 				"    trim($$)\r",
 				"))) ~> derivedColumn1",
-				"derivedColumn1 derive() ~> derivedColumn2",
-				"derivedColumn2 derive(points = toDecimal(points, 6, 2)\r",
-				",",
-				"          each(match(name == 'constructorResultsId' || name == 'raceId' || name == 'constructorId'), $$ = toInteger($$))) ~> derivedColumn3",
+				"derivedColumn1 derive(points = toDecimal(points, 6, 2),",
+				"          each(match(name=='constructorResultsId'||name=='raceId'||name=='constructorId'), $$ = toInteger($$))) ~> derivedColumn3",
 				"derivedColumn3 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     input(",
