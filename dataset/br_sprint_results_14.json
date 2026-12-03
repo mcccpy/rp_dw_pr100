@@ -68,15 +68,7 @@
 				"type": "varchar"
 			},
 			{
-				"name": "rank",
-				"type": "varchar"
-			},
-			{
 				"name": "fastestLapTime",
-				"type": "varchar"
-			},
-			{
-				"name": "fastestLapSpeed",
 				"type": "varchar"
 			},
 			{
@@ -86,7 +78,7 @@
 		],
 		"typeProperties": {
 			"schema": "bronze",
-			"table": "results"
+			"table": "sprint_results"
 		}
 	}
 }

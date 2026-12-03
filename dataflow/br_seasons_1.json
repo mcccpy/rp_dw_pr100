@@ -27,14 +27,7 @@
 			"transformations": [],
 			"scriptLines": [
 				"source(output(",
-				"          circuitId as string,",
-				"          circuitRef as string,",
-				"          name as string,",
-				"          location as string,",
-				"          country as string,",
-				"          lat as string,",
-				"          lng as string,",
-				"          alt as string,",
+				"          year as string,",
 				"          url as string",
 				"     ),",
 				"     allowSchemaDrift: true,",
@@ -53,7 +46,11 @@
 				"     format: 'table',",
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true,",
-				"     errorHandlingOption: 'stopOnFirstError') ~> sink1"
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          year,",
+				"          url",
+				"     )) ~> sink1"
 			]
 		}
 	}

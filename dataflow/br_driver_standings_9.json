@@ -27,15 +27,13 @@
 			"transformations": [],
 			"scriptLines": [
 				"source(output(",
-				"          circuitId as string,",
-				"          circuitRef as string,",
-				"          name as string,",
-				"          location as string,",
-				"          country as string,",
-				"          lat as string,",
-				"          lng as string,",
-				"          alt as string,",
-				"          url as string",
+				"          driverStandingsId as string,",
+				"          raceId as string,",
+				"          driverId as string,",
+				"          points as string,",
+				"          position as string,",
+				"          positionText as string,",
+				"          wins as string",
 				"     ),",
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
@@ -58,7 +56,16 @@
 				"     format: 'table',",
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true,",
-				"     errorHandlingOption: 'stopOnFirstError') ~> sink1"
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          driverStandingsId,",
+				"          raceId,",
+				"          driverId,",
+				"          points,",
+				"          position,",
+				"          positionText,",
+				"          wins",
+				"     )) ~> sink1"
 			]
 		}
 	}

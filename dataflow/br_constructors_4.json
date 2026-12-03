@@ -27,14 +27,10 @@
 			"transformations": [],
 			"scriptLines": [
 				"source(output(",
-				"          circuitId as string,",
-				"          circuitRef as string,",
+				"          constructorId as string,",
+				"          constructorRef as string,",
 				"          name as string,",
-				"          location as string,",
-				"          country as string,",
-				"          lat as string,",
-				"          lng as string,",
-				"          alt as string,",
+				"          nationality as string,",
 				"          url as string",
 				"     ),",
 				"     allowSchemaDrift: true,",
@@ -56,7 +52,14 @@
 				"     format: 'table',",
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true,",
-				"     errorHandlingOption: 'stopOnFirstError') ~> sink1"
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          constructorId,",
+				"          constructorRef,",
+				"          name,",
+				"          nationality,",
+				"          url",
+				"     )) ~> sink1"
 			]
 		}
 	}

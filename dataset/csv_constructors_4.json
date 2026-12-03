@@ -23,11 +23,11 @@
 		},
 		"schema": [
 			{
-				"name": "circuitId",
+				"name": "constructorId",
 				"type": "String"
 			},
 			{
-				"name": "circuitRef",
+				"name": "constructorRef",
 				"type": "String"
 			},
 			{
@@ -35,23 +35,7 @@
 				"type": "String"
 			},
 			{
-				"name": "location",
-				"type": "String"
-			},
-			{
-				"name": "country",
-				"type": "String"
-			},
-			{
-				"name": "lat",
-				"type": "String"
-			},
-			{
-				"name": "lng",
-				"type": "String"
-			},
-			{
-				"name": "alt",
+				"name": "nationality",
 				"type": "String"
 			},
 			{

@@ -23,39 +23,27 @@
 		},
 		"schema": [
 			{
-				"name": "circuitId",
+				"name": "raceId",
 				"type": "String"
 			},
 			{
-				"name": "circuitRef",
+				"name": "driverId",
 				"type": "String"
 			},
 			{
-				"name": "name",
+				"name": "lap",
 				"type": "String"
 			},
 			{
-				"name": "location",
+				"name": "position",
 				"type": "String"
 			},
 			{
-				"name": "country",
+				"name": "time",
 				"type": "String"
 			},
 			{
-				"name": "lat",
-				"type": "String"
-			},
-			{
-				"name": "lng",
-				"type": "String"
-			},
-			{
-				"name": "alt",
-				"type": "String"
-			},
-			{
-				"name": "url",
+				"name": "milliseconds",
 				"type": "String"
 			}
 		]
