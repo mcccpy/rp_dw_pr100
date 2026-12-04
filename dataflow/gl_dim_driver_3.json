@@ -24,11 +24,7 @@
 					"name": "sink1"
 				}
 			],
-			"transformations": [
-				{
-					"name": "derivedColumn1"
-				}
-			],
+			"transformations": [],
 			"scriptLines": [
 				"source(output(",
 				"          driver_id as integer,",
@@ -46,8 +42,7 @@
 				"     isolationLevel: 'READ_UNCOMMITTED',",
 				"     query: 'SELECT \\r\\n    driverId                                                AS driver_id,\\r\\n    CAST(driverRef AS VARCHAR(60))                          AS driver_ref,\\r\\n    CAST(number AS INT)                                AS permanent_number,\\r\\n    CAST(code AS CHAR(3))                                   AS driver_code,\\r\\n    CAST(forename AS VARCHAR(60))                           AS forename,\\r\\n    CAST(surname AS VARCHAR(60))                            AS surname,\\r\\n    CAST(CONCAT(forename, \\' \\', surname) AS VARCHAR(125))    AS full_name,\\r\\n    dob,\\r\\n    CAST(ISNULL(NULLIF(LTRIM(RTRIM(nationality)), \\'\\'), \\'Unknown\\') AS VARCHAR(60)) AS nationality\\r\\nFROM silver.drivers',",
 				"     format: 'query') ~> source1",
-				"source1 derive() ~> derivedColumn1",
-				"derivedColumn1 sink(allowSchemaDrift: true,",
+				"source1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     input(",
 				"          driver_sk as integer,",
