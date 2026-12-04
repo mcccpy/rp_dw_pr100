@@ -27,16 +27,15 @@
 			"transformations": [],
 			"scriptLines": [
 				"source(output(",
-				"          constructorId as integer,",
-				"          constructorRef as string,",
-				"          name as string,",
-				"          nationality as string,",
-				"          url as string",
+				"          constructor_id as integer,",
+				"          constructor_ref as string,",
+				"          constructor_name as string,",
+				"          nationality as string",
 				"     ),",
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     isolationLevel: 'READ_UNCOMMITTED',",
-				"     query: 'SELECT \\r\\n    constructorId                                           AS constructor_id,\\r\\n    CAST(constructorRef AS VARCHAR(60))                     AS constructor_ref,\\r\\n    CAST([name] AS VARCHAR(100))                            AS constructor_name,\\r\\n    CAST(ISNULL(NULLIF(LTRIM(RTRIM(nationality)), \\'\\'), \\'Unknown\\') AS VARCHAR(60)) AS nationality\\r\\nFROM silver.constructors;',",
+				"     query: 'SELECT \\r\\n    constructorId                                           AS constructor_id,\\r\\n    CAST(constructorRef AS VARCHAR(60))                     AS constructor_ref,\\r\\n    CAST([name] AS VARCHAR(100))                            AS constructor_name,\\r\\n    CAST(ISNULL(NULLIF(LTRIM(RTRIM(nationality)), \\'\\'), \\'Unknown\\') AS VARCHAR(60)) AS nationality\\r\\nFROM silver.constructors',",
 				"     format: 'query') ~> source1",
 				"source1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
@@ -54,7 +53,13 @@
 				"     format: 'table',",
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true,",
-				"     errorHandlingOption: 'stopOnFirstError') ~> sink1"
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          constructor_id,",
+				"          constructor_ref,",
+				"          constructor_name,",
+				"          nationality",
+				"     )) ~> sink1"
 			]
 		}
 	}

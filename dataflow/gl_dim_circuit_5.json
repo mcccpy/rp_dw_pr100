@@ -24,30 +24,24 @@
 					"name": "sink1"
 				}
 			],
-			"transformations": [
-				{
-					"name": "derivedColumn1"
-				}
-			],
+			"transformations": [],
 			"scriptLines": [
 				"source(output(",
-				"          circuitId as integer,",
-				"          circuitRef as string,",
-				"          name as string,",
+				"          circuit_id as integer,",
+				"          circuit_ref as string,",
+				"          circuit_name as string,",
 				"          location as string,",
 				"          country as string,",
-				"          lat as decimal(9,6),",
-				"          lng as decimal(9,6),",
-				"          alt as decimal(10,2),",
-				"          url as string",
+				"          latitude as decimal(9,6),",
+				"          longitude as decimal(9,6),",
+				"          altitude_m as integer",
 				"     ),",
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     isolationLevel: 'READ_UNCOMMITTED',",
-				"     query: 'SELECT \\r\\n    circuitId                                                       AS circuit_id,\\r\\n    CAST(circuitRef AS VARCHAR(60))                                 AS circuit_ref,\\r\\n    CAST([name] AS VARCHAR(120))                                    AS circuit_name,\\r\\n    CAST(ISNULL(NULLIF([location], \\'\\'), \\'Unknown\\') AS VARCHAR(80))  AS [location],\\r\\n    CAST(ISNULL(NULLIF(country, \\'\\'), \\'Unknown\\') AS VARCHAR(60))     AS country,\\r\\n    lat                                                             AS latitude,\\r\\n    lng                                                             AS longitude,\\r\\n    alt                                                             AS altitude_m\\r\\nFROM silver.circuits;',",
+				"     query: 'SELECT \\r\\n    circuitId                                                       AS circuit_id,\\r\\n    CAST(circuitRef AS VARCHAR(60))                                 AS circuit_ref,\\r\\n    CAST([name] AS VARCHAR(120))                                    AS circuit_name,\\r\\n    CAST(ISNULL(NULLIF([location], \\'\\'), \\'Unknown\\') AS VARCHAR(80))  AS [location],\\r\\n    CAST(ISNULL(NULLIF(country, \\'\\'), \\'Unknown\\') AS VARCHAR(60))     AS country,\\r\\n    lat                                                             AS latitude,\\r\\n    lng                                                             AS longitude,\\r\\n    alt                                                             AS altitude_m\\r\\nFROM silver.circuits',",
 				"     format: 'query') ~> source1",
-				"source1 derive() ~> derivedColumn1",
-				"derivedColumn1 sink(allowSchemaDrift: true,",
+				"source1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     input(",
 				"          circuit_sk as integer,",
@@ -67,7 +61,17 @@
 				"     format: 'table',",
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true,",
-				"     errorHandlingOption: 'stopOnFirstError') ~> sink1"
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          circuit_id,",
+				"          circuit_ref,",
+				"          circuit_name,",
+				"          location,",
+				"          country,",
+				"          latitude,",
+				"          longitude,",
+				"          altitude_m",
+				"     )) ~> sink1"
 			]
 		}
 	}

@@ -24,23 +24,20 @@
 					"name": "sink1"
 				}
 			],
-			"transformations": [
-				{
-					"name": "derivedColumn1"
-				}
-			],
+			"transformations": [],
 			"scriptLines": [
 				"source(output(",
-				"          statusId as integer,",
-				"          status as string",
+				"          status_id as integer,",
+				"          status_description as string,",
+				"          status_category as string,",
+				"          is_finished_flag as boolean",
 				"     ),",
 				"     allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     isolationLevel: 'READ_UNCOMMITTED',",
-				"     query: 'SELECT \\r\\n    statusId                        AS status_id,\\r\\n    CAST([status] AS VARCHAR(80))   AS status_description,\\r\\n    CAST(\\r\\n        CASE \\r\\n            WHEN [status] = \\'Finished\\' OR [status] LIKE \\'+%Lap%\\' \\r\\n                THEN \\'Finished\\'\\r\\n            WHEN [status] IN (\\'Accident\\', \\'Collision\\', \\'Collision damage\\', \\'Spun off\\', \\'Damage\\', \\'Debris\\') \\r\\n                THEN \\'Accident\\'\\r\\n            WHEN [status] IN (\\'Disqualified\\', \\'Excluded\\', \\'Did not qualify\\', \\'Did not prequalify\\', \\'107% Rule\\', \\'Withdrew\\', \\'Not classified\\', \\'Not restarted\\', \\'Retired\\') \\r\\n                THEN \\'Other\\'\\r\\n            ELSE \\'Mechanical\\'\\r\\n        END AS VARCHAR(30)\\r\\n    )                               AS status_category,\\r\\n    CAST(\\r\\n        CASE \\r\\n            WHEN [status] = \\'Finished\\' OR [status] LIKE \\'+%Lap%\\' THEN 1 \\r\\n            ELSE 0 \\r\\n        END AS BIT\\r\\n    )                               AS is_finished_flag\\r\\nFROM silver.[status];',",
+				"     query: 'SELECT \\r\\n    statusId                        AS status_id,\\r\\n    CAST([status] AS VARCHAR(80))   AS status_description,\\r\\n    CAST(\\r\\n        CASE \\r\\n            WHEN [status] = \\'Finished\\' OR [status] LIKE \\'+%Lap%\\' \\r\\n                THEN \\'Finished\\'\\r\\n            WHEN [status] IN (\\'Accident\\', \\'Collision\\', \\'Collision damage\\', \\'Spun off\\', \\'Damage\\', \\'Debris\\') \\r\\n                THEN \\'Accident\\'\\r\\n            WHEN [status] IN (\\'Disqualified\\', \\'Excluded\\', \\'Did not qualify\\', \\'Did not prequalify\\', \\'107% Rule\\', \\'Withdrew\\', \\'Not classified\\', \\'Not restarted\\', \\'Retired\\') \\r\\n                THEN \\'Other\\'\\r\\n            ELSE \\'Mechanical\\'\\r\\n        END AS VARCHAR(30)\\r\\n    )                               AS status_category,\\r\\n    CAST(\\r\\n        CASE \\r\\n            WHEN [status] = \\'Finished\\' OR [status] LIKE \\'+%Lap%\\' THEN 1 \\r\\n            ELSE 0 \\r\\n        END AS BIT\\r\\n    )                               AS is_finished_flag\\r\\nFROM silver.[status]',",
 				"     format: 'query') ~> source1",
-				"source1 derive() ~> derivedColumn1",
-				"derivedColumn1 sink(allowSchemaDrift: true,",
+				"source1 sink(allowSchemaDrift: true,",
 				"     validateSchema: false,",
 				"     input(",
 				"          status_sk as integer,",
@@ -56,7 +53,13 @@
 				"     format: 'table',",
 				"     skipDuplicateMapInputs: true,",
 				"     skipDuplicateMapOutputs: true,",
-				"     errorHandlingOption: 'stopOnFirstError') ~> sink1"
+				"     errorHandlingOption: 'stopOnFirstError',",
+				"     mapColumn(",
+				"          status_id,",
+				"          status_description,",
+				"          status_category,",
+				"          is_finished_flag",
+				"     )) ~> sink1"
 			]
 		}
 	}
